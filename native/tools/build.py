@@ -16,7 +16,7 @@ def main():
  if a.target.startswith('android'):
   flavor='tv' if a.target=='android-tv' else 'mobile';mode='release' if a.release else 'debug';cmd=[flutter,'build','apk','--flavor',flavor,'--'+mode,'--split-per-abi']
   if flavor=='tv':cmd+=['--dart-define=NEXCHAT_TV=true']
-  run(cmd);outputs=list((ROOT/'build/app/outputs/flutter-apk').glob('app-'+flavor+'-*-'+mode+'.apk'))
+  run(cmd);outputs=list((ROOT/'build/app/outputs/flutter-apk').glob('app-*-'+flavor+'-'+mode+'.apk'))
   if not outputs:raise SystemExit('Expected APK outputs missing')
   for f in outputs:shutil.copy2(f,dist/('NexChat-'+VERSION+'-'+f.name.removeprefix('app-')))
  elif a.target=='ios':
