@@ -1,0 +1,13 @@
+{
+  "version": "0.4.11",
+  "native_analysis": "passed",
+  "native_tests": 20,
+  "physical_device_tests": "not-run",
+  "android_phone_tablet": "CI pending",
+  "android_google_fire_tv": "CI pending",
+  "windows_linux_macos_ios": "matching-host CI pending",
+  "apple_tv": "native tvOS 17+ source; CI pending; owner provisioning required",
+  "lg_webos": "CI packaging pending; hosted portal requires server 0.4.11",
+  "samsung_tizen": "source complete; Tizen Studio owner signing required",
+  "server": "full 0.4.11 separately supplied; 122 tests and TV browser fixture passed"
+}

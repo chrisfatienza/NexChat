@@ -1,0 +1,19 @@
+name: nexchat
+description: Native NexChat meetings and private workspace client for NexSightS.
+publish_to: none
+version: 0.4.11+11
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+  flutter: '>=3.38.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  livekit_client: 2.14.0
+  flutter_webrtc: 1.6.3
+  url_launcher: 6.3.2
+  path_provider: 2.1.6
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

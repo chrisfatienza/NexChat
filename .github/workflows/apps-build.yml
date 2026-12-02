@@ -1,0 +1,86 @@
+name: Build NexChat apps
+on:
+  workflow_dispatch:
+  push:
+    branches: ['nexchat/apps-*']
+permissions:
+  contents: read
+concurrency:
+  group: nexchat-apps-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, target: android}
+          - {os: ubuntu-22.04, target: android-tv}
+          - {os: ubuntu-22.04, target: linux}
+          - {os: windows-latest, target: windows}
+          - {os: macos-latest, target: macos}
+          - {os: macos-latest, target: ios}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      BOT: 'true'
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        if: startsWith(matrix.target, 'android')
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Linux libraries
+        if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libasound2-dev libpulse-dev
+      - name: Windows installer tooling
+        if: matrix.target == 'windows'
+        run: choco install innosetup -y --no-progress
+      - name: Build preview
+        run: python tools/build.py --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NexChat-0.4.11-${{ matrix.target }}-PREVIEW
+          path: native/dist/*
+          if-no-files-found: warn
+  apple-tv:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native tvOS companion
+        run: bash tools/build_apple_tv.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: NexChat-0.4.11-AppleTV-PREVIEW
+          path: dist/*
+          if-no-files-found: warn
+  webos:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global @webos-tools/cli
+      - run: mkdir -p dist && ares-package tv/webos -o dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexChat-0.4.11-LG-webOS-DEVELOPER
+          path: dist/*.ipk
+          if-no-files-found: error
