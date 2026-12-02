@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['nexchat/apps-*']
+    paths: ['native/**', 'tv/webos/**']
 permissions:
   contents: read
 concurrency:
@@ -56,19 +57,6 @@ jobs:
         with:
           name: NexChat-0.4.11-${{ matrix.target }}-PREVIEW
           path: native/dist/*
-          if-no-files-found: warn
-  apple-tv:
-    runs-on: macos-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build native tvOS companion
-        run: bash tools/build_apple_tv.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: NexChat-0.4.11-AppleTV-PREVIEW
-          path: dist/*
           if-no-files-found: warn
   webos:
     runs-on: ubuntu-22.04

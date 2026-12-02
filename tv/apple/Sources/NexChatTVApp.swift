@@ -10,7 +10,10 @@ final class RejectRedirects:NSObject,URLSessionTaskDelegate,@unchecked Sendable{
 }
 @MainActor final class TVSession:ObservableObject{
  let room=Room()
- @Published var signedIn=false,connected=false,busy=false,audio=false
+ @Published var signedIn=false
+ @Published var connected=false
+ @Published var busy=false
+ @Published var audio=false
  @Published var message="Use the same account as your active meeting device."
  @Published var videos:[VideoTrack]=[]
  private var origin=URL(string:"https://www.nexchat.nexsights.co")!
@@ -47,7 +50,10 @@ final class RejectRedirects:NSObject,URLSessionTaskDelegate,@unchecked Sendable{
 }
 struct TVScreen:View{
  @ObservedObject var session:TVSession
- @State private var server="https://www.nexchat.nexsights.co",email="",password="",code=""
+ @State private var server="https://www.nexchat.nexsights.co"
+ @State private var email=""
+ @State private var password=""
+ @State private var code=""
  var body:some View{VStack(alignment:.leading,spacing:24){HStack{Text("NexChat TV").font(.largeTitle.bold());Spacer();if session.signedIn{Button("Sign out"){session.run{await session.signOut()}}}};Text(session.message).foregroundStyle(.secondary);if session.busy{ProgressView()}
  if !session.signedIn{TextField("HTTPS server",text:$server);TextField("Email",text:$email);SecureField("Password",text:$password);Button("Sign in"){session.run{try await session.signIn(server:server,email:email,password:password);password=""}}}
  else if !session.connected{TextField("Device code",text:$code);Button("Connect Apple TV"){session.run{try await session.connect(code:code);code=""}}}
