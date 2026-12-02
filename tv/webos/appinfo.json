@@ -1,0 +1,10 @@
+{
+  "id": "co.nexsights.nexchat.tv",
+  "version": "0.4.11",
+  "vendor": "NexSightS",
+  "type": "web",
+  "main": "index.html",
+  "title": "NexChat TV",
+  "icon": "icon.png",
+  "requiredACG": []
+}

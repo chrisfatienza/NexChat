@@ -1,0 +1,59 @@
+{
+  "version": "0.4.11",
+  "artifacts": [
+    {
+      "file": "NexChat_Android_ARM64_v0.4.11.apk",
+      "size_bytes": 104450982,
+      "sha256": "816d349c5e58cd0e558902a1469f10c89a82995e789b3e7f8fdd2e20088644f1",
+      "source_run": 46993233047
+    },
+    {
+      "file": "NexChat_Android_TV_v0.4.11.zip",
+      "size_bytes": 174727605,
+      "sha256": "83157fe7554bd5bac30a380c2c4b92ac262a3dbeeb9995da52f9b5efd3cec5d3",
+      "source_run": 46993233047
+    },
+    {
+      "file": "NexChat_Android_v0.4.11.zip",
+      "size_bytes": 174726707,
+      "sha256": "15bf88d08747f9ecfe5e136c0c2d66816780b0a264d46e6115a4aae4ae071145",
+      "source_run": 46993233047
+    },
+    {
+      "file": "NexChat_Apple_TV_v0.4.11.zip",
+      "size_bytes": 24807773,
+      "sha256": "4676f2197f732618a423e3db0c2810d932ebc7ad2007403d7e5ab87c93cff21f",
+      "source_run": 46993951521
+    },
+    {
+      "file": "NexChat_LG_webOS_v0.4.11.zip",
+      "size_bytes": 4042,
+      "sha256": "a01a263c9df6965820de4c2a17137fab3840889c67f22a46b9919a982e9da1cf",
+      "source_run": 46991962076
+    },
+    {
+      "file": "NexChat_Linux_v0.4.11.zip",
+      "size_bytes": 21819269,
+      "sha256": "e8c577a86c87f99a4314316f318dafdf752104c09352679a75422b453301847b",
+      "source_run": 46993233047
+    },
+    {
+      "file": "NexChat_Windows_v0.4.11.zip",
+      "size_bytes": 40754680,
+      "sha256": "26f373acbc4f2a5413254f15d5a2b72ead5b5b589f5ede2617b5124755b0e1e2",
+      "source_run": 46991962076
+    },
+    {
+      "file": "NexChat_iPhone_iPad_v0.4.11.zip",
+      "size_bytes": 88089007,
+      "sha256": "bac5a396134eaae66d4918df84ab5091a91a15c33554e14c20ed7577ce51f2f9",
+      "source_run": 46993233047
+    },
+    {
+      "file": "NexChat_macOS_v0.4.11.zip",
+      "size_bytes": 76013459,
+      "sha256": "6fd7762479334d93aee02350d97e73a6e69e6e51f768089ec813892b843f2447",
+      "source_run": 46991962076
+    }
+  ]
+}

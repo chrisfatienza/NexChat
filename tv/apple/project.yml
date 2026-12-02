@@ -1,0 +1,32 @@
+name: NexChatTV
+options:
+  bundleIdPrefix: co.nexsights
+packages:
+  LiveKit:
+    url: https://github.com/livekit/client-sdk-swift.git
+    exactVersion: 2.18.0
+targets:
+  NexChatTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: '17.0'
+    sources: [Sources]
+    dependencies:
+      - package: LiveKit
+        product: LiveKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: co.nexsights.nexchat.appletv
+        PRODUCT_NAME: NexChatTV
+        MARKETING_VERSION: 0.4.11
+        CURRENT_PROJECT_VERSION: 11
+        SWIFT_VERSION: '5.0'
+        ARCHS: arm64
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: NexChat TV
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  NexChatTV:
+    build:
+      targets:
+        NexChatTV: all
