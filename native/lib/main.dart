@@ -427,6 +427,13 @@ class Workspace extends StatefulWidget {
 
 class _WorkspaceState extends State<Workspace> {
   int tab = 0;
+  final peopleSearch = TextEditingController();
+  @override
+  void dispose() {
+    peopleSearch.dispose();
+    super.dispose();
+  }
+
   NexClient get client => widget.client;
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -664,31 +671,97 @@ class _WorkspaceState extends State<Workspace> {
       ],
     ),
   );
-  Widget people() => ListView(
-    padding: const EdgeInsets.all(16),
-    children: [
-      Text('People', style: Theme.of(context).textTheme.headlineMedium),
-      ...client.users.map(
-        (u) => ListTile(
-          leading: CircleAvatar(child: Text(initials(u['name'].toString()))),
-          title: Text(u['name'].toString()),
-          subtitle: Text(u['email'].toString()),
-          trailing: u['id'] == client.me!['id']
-              ? const Text('You')
-              : IconButton(
-                  tooltip: 'Start private chat',
-                  icon: const Icon(Icons.chat_outlined),
-                  onPressed: () => client.run(() async {
-                    await client.createConversation(u['name'].toString(), [
-                      u['id'] as String,
-                    ], direct: true);
-                    setState(() => tab = 0);
-                  }),
-                ),
+  Widget people() {
+    final query = peopleSearch.text.trim().toLowerCase();
+    final matches =
+        client.users
+            .where(
+              (u) =>
+                  query.isEmpty ||
+                  ('${u['name']} ${u['email']}').toLowerCase().contains(query),
+            )
+            .toList()
+          ..sort(
+            (a, b) => a['name'].toString().toLowerCase().compareTo(
+              b['name'].toString().toLowerCase(),
+            ),
+          );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: TextField(
+            controller: peopleSearch,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              labelText: 'Search people by name or email',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: query.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Clear search',
+                      onPressed: () {
+                        peopleSearch.clear();
+                        setState(() {});
+                      },
+                      icon: const Icon(Icons.close),
+                    ),
+            ),
+          ),
         ),
-      ),
-    ],
-  );
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Text('${matches.length} of ${client.users.length} people'),
+        ),
+        if (matches.isEmpty)
+          const Expanded(
+            child: Center(child: Text('No people match your search.')),
+          )
+        else
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              itemCount: matches.length,
+              itemBuilder: (context, index) {
+                final u = matches[index];
+                return ListTile(
+                  key: ValueKey('person-${u['id']}'),
+                  leading: CircleAvatar(
+                    child: Text(initials(u['name'].toString())),
+                  ),
+                  title: Text(
+                    u['name'].toString(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    u['email'].toString(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: u['id'] == client.me!['id']
+                      ? const Text('You')
+                      : IconButton(
+                          tooltip: 'Start private chat',
+                          icon: const Icon(Icons.chat_outlined),
+                          onPressed: () => client.run(() async {
+                            await client.createConversation(
+                              u['name'].toString(),
+                              [u['id'] as String],
+                              direct: true,
+                            );
+                            if (mounted) setState(() => tab = 0);
+                          }),
+                        ),
+                );
+              },
+            ),
+          ),
+      ],
+    );
+  }
+
   Future<void> conversation() async {
     final name = TextEditingController();
     final members = <String>{};

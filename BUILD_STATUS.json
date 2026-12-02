@@ -1,7 +1,7 @@
 {
   "version": "0.4.11",
   "native_analysis": "passed",
-  "native_tests": 20,
+  "native_tests": 21,
   "physical_device_tests": "not-run",
   "android_phone_tablet": "CI pending",
   "android_google_fire_tv": "CI pending",
