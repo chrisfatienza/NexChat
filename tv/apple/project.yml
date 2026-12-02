@@ -21,6 +21,7 @@ targets:
         MARKETING_VERSION: 0.4.11
         CURRENT_PROJECT_VERSION: 11
         SWIFT_VERSION: '5.0'
+        ARCHS: arm64
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: NexChat TV
         CODE_SIGNING_ALLOWED: NO
